@@ -44,7 +44,6 @@ Setiap anggota memegang satu modul kode utama, satu bagian *dataset*/pengujian/d
 UAS-COMVI-2B/
 ├── README.md
 ├── requirements.txt          # Dependensi Python
-├── run_web.bat               # Launcher sekali klik untuk Web App Streamlit (Windows)
 ├── src/
 │   ├── main.py               # Entry point program CLI
 │   ├── app.py                # Aplikasi Web interaktif (Streamlit) untuk demo & kalibrasi
@@ -69,6 +68,7 @@ UAS-COMVI-2B/
 │   └── presentasi.pdf        # Slide presentasi (10 slide)
 └── demo/
     └── demo.mp4              # Video demonstrasi pipeline & aplikasi
+    └── presentasi.mp4        # Video presentasi hasil web
 ```
 
 ## Cara Menjalankan Program
