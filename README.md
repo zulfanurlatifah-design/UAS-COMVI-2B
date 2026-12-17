@@ -64,7 +64,7 @@ UAS-COMVI-2B/
 │   │   └── experiments/      # Grafik perbandingan & analisis kegagalan
 │   └── metrics.csv           # Tabel evaluasi kuantitatif seluruh 36 foto & metode
 ├── report/
-│   └── laporan.pdf           # Laporan proyek (15 halaman)
+│   └── laporan.pdf           # Laporan proyek (10 halaman)
 ├── presentation/
 │   └── presentasi.pdf        # Slide presentasi (10 slide)
 └── demo/
