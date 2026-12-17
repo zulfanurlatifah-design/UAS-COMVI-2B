@@ -11,7 +11,7 @@ Proyek ini mengimplementasikan sistem **Automatic Document Scanner** berbasis *C
 | **Mata Kuliah** | Computer Vision |
 | **Dosen Pengampu** | Elysa Nensy Irawan, S.Si., M.Si. |
 | **Program Studi** | Mekatronika dan Kecerdasan Buatan |
-| **Kampus** | Kampus di Purwakarta, Universitas Pendidikan Indonesia |
+| **Kampus** | Universitas Pendidikan Indonesia |
 | **Tahun** | 2026 |
 | **Kelompok** | Kelompok 2 |
 | **Repositori** | [github.com/zulfanurlatifah-design/UAS-COMVI-2B](https://github.com/zulfanurlatifah-design/UAS-COMVI-2B) |
