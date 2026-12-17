@@ -107,5 +107,3 @@ Setelah dijalankan, browser akan terbuka otomatis di `http://localhost:8501` den
   ```bash
   python src/main.py --mode batch
   ```
-
-> **Catatan Environment Python:** Jika menggunakan Python dengan `matplotlib` terpasang (atau setelah `pip install -r requirements.txt`), mode `experiments` juga menghasilkan seluruh grafik `.png` di `results/images/experiments/`.
