@@ -2,24 +2,47 @@
 
 Proyek ini mengimplementasikan sistem **Automatic Document Scanner** berbasis *Computer Vision* (Python, OpenCV, NumPy, Matplotlib, Pillow, Streamlit) untuk mendeteksi batas dokumen dari foto berkondisi bervariasi, melakukan koreksi perspektif (*perspective transform*), serta meningkatkan keterbacaan teks melalui normalisasi bayangan dan *adaptive thresholding*.
 
-**Mata Kuliah:** Computer Vision  
-**Dosen Pengampu:** Elysa Nensy Irawan, S.Si., M.Si.  
-**Program Studi:** Mekatronika dan Kecerdasan Buatan — Kampus di Purwakarta, Universitas Pendidikan Indonesia (2026)
+**Judul Laporan:** Automatic Document Scanner Berbasis Multi-Strategi Deteksi Batas, Koreksi Perspektif, dan Adaptive Thresholding
 
-## Anggota Kelompok 2 & Pembagian Tugas
+## Informasi Proyek
 
-| No | Nama Lengkap | NIM | Pembagian Tugas |
-| :-: | :--- | :---: | :--- |
-| 1 | **Zulfa Nurlatifah** | `2401346` | Perancangan *pipeline* utama deteksi sudut & transformasi perspektif (`src/scanner.py`, `src/config.py`), pengembangan antarmuka web Streamlit (`src/app.py`), serta koordinasi penyusunan laporan akhir. |
-| 2 | **Muhamad Rifai Ayatulloh** | `2400789` | Implementasi modul metrik evaluasi kuantitatif (`src/evaluation.py`), skrip eksperimen otomatis & pembangkit grafik (`src/experiments.py`), serta analisis tabel `results/metrics.csv`. |
-| 3 | **Arya Adimanggala** | `2403676` | Pengambilan dan kurasi 36 foto *dataset* (`dataset/raw/`) sesuai skema variasi, anotasi *ground truth* 4 titik sudut (`dataset/annotations/corners_gt.json`), serta uji kasus gagal. |
-| 4 | **Muhammad Ganesh Alifadito** | `2406123` | Kalibrasi parameter *preprocessing* (Auto-Gamma, CLAHE), eksperimen *spatial filtering* (Gaussian vs. Median), dan optimasi *shadow removal* serta *adaptive thresholding*. |
-| 5 | **Dhavin Radithya Dhuha** | `2404287` | Pengujian program CLI (`src/main.py`) dan aplikasi web, pembuatan video & naskah demonstrasi (`demo/demo.mp4`, `demo/DEMO_SCRIPT.md`), serta penyusunan slide presentasi (`presentation/presentasi.pdf`). |
+| Keterangan | Detail |
+| :--- | :--- |
+| **Mata Kuliah** | Computer Vision |
+| **Dosen Pengampu** | Elysa Nensy Irawan, S.Si., M.Si. |
+| **Program Studi** | Mekatronika dan Kecerdasan Buatan |
+| **Kampus** | Kampus di Purwakarta, Universitas Pendidikan Indonesia |
+| **Tahun** | 2026 |
+| **Kelompok** | Kelompok 2 |
+| **Repositori** | [github.com/zulfanurlatifah-design/UAS-COMVI-2B](https://github.com/zulfanurlatifah-design/UAS-COMVI-2B) |
+
+## Anggota Kelompok
+
+| No | Nama Lengkap | NIM |
+| :-: | :--- | :---: |
+| 1 | Zulfa Nurlatifah | `2401346` |
+| 2 | Muhamad Rifai Ayatulloh | `2400789` |
+| 3 | Arya Adimanggala | `2403676` |
+| 4 | Muhammad Ganesh Alifadito | `2406123` |
+| 5 | Dhavin Radithya Dhuha | `2404287` |
+
+## Pembagian Tugas
+
+Setiap anggota memegang satu modul kode utama, satu bagian *dataset*/pengujian/dokumentasi, dan satu bab laporan, sehingga beban kerja terbagi merata. Seluruh anggota juga ikut meninjau dan menguji hasil kerja satu sama lain.
+
+| No | Nama | Modul Kode | Data, Pengujian & Dokumentasi | Bab Laporan |
+| :-: | :--- | :--- | :--- | :--- |
+| 1 | **Zulfa Nurlatifah** | `src/scanner.py` (deteksi sudut multi-strategi berbasis *edge/contour*, *thresholding*, dan operasi morfologi beserta mekanisme *fallback*; pengurutan 4 titik sudut; *perspective transform*/*warp*; integrasi seluruh tahap *pipeline*), `src/config.py` (definisi *preset* dan parameter kalibrasi) | Perancangan diagram alur *pipeline*, pengujian integrasi *pipeline* pada 36 citra, pembuatan visualisasi hasil (`results/images/corners/`, `before_after/`, `scanned/`), penulisan dan penyuntingan akhir `report/laporan.pdf`, penyusunan `README.md`, serta pembuatan repositori dan pengunggahan (*upload*/*push*) seluruh berkas proyek ke GitHub | Abstrak, Pendahuluan, Landasan Teori, Metodologi *Pipeline* (deteksi sudut & transformasi perspektif) |
+| 2 | **Muhamad Rifai Ayatulloh** | `src/evaluation.py` (perhitungan Corner MAE, RMSE, dan error sebagai % diagonal; Polygon IoU antara prediksi dan *ground truth*; Success Rate dengan ambang batas tertentu; pengukuran Runtime per citra), `src/experiments.py` (skrip eksperimen wajib untuk membandingkan metode/filter/*threshold* secara otomatis dan pembangkit grafik) | Menjalankan eksperimen pada 36 citra, menghasilkan `results/metrics.csv`, membuat grafik perbandingan di `results/images/experiments/`, menganalisis tabel metrik per kondisi (latar, pencahayaan, sudut pengambilan), serta menyusun tabel dan grafik hasil untuk laporan dan presentasi | Hasil & Analisis Evaluasi Kuantitatif, Pembahasan |
+| 3 | **Arya Adimanggala** | Skrip pendukung anotasi *ground truth* (pemilihan 4 titik sudut dokumen dan penyimpanan ke format JSON), serta skrip pemeriksaan kelengkapan dan kesesuaian nama berkas *dataset* dengan anotasi | Perancangan skema variasi *dataset* (2 dokumen x 3 latar x 2 pencahayaan x 3 sudut), pengambilan dan kurasi 36 foto (`dataset/raw/`), penamaan berkas yang konsisten, anotasi *ground truth* 4 titik sudut (`dataset/annotations/corners_gt.json`), pengujian dan pendokumentasian kasus gagal beserta penyebabnya, serta penyusunan galeri analisis kegagalan di `results/images/experiments/` | Dataset, Skema Pengambilan Data, Analisis Kegagalan |
+| 4 | **Muhammad Ganesh Alifadito** | Fungsi *preprocessing* dan *enhancement* pada `src/scanner.py`: koreksi pencahayaan (Auto-Gamma), peningkatan kontras lokal (CLAHE), *spatial filtering* (Gaussian, Median, Bilateral), normalisasi bayangan (*shadow removal*), serta *thresholding* (Global Manual, Global Otsu, Adaptive Mean, Adaptive Gaussian) dan *enhanced color* untuk hasil scan berwarna | Kalibrasi parameter tiap *preset* di `src/config.py` (*Low-Light*, *Latar Putih*, *Latar Kayu*, *Sudut Miring*, *Scan Berwarna*), eksperimen perbandingan filter dan *threshold* pada kondisi cahaya berbeda, pemilihan metode terbaik berdasarkan keterbacaan teks, serta penyiapan contoh gambar perbandingan untuk laporan dan menu "Komparasi Filter & Threshold" | *Preprocessing*, *Spatial Filtering* & *Adaptive Thresholding* |
+| 5 | **Dhavin Radithya Dhuha** | `src/main.py` (program CLI dengan mode `experiments`, `scan`, dan `batch`), `src/app.py` (aplikasi web Streamlit dengan 4 menu: Dashboard Pemindai, Komparasi Filter & Threshold, Evaluasi Kuantitatif, Galeri & Analisis Kegagalan, termasuk fitur unggah foto, pemilihan *preset*, *slider* parameter, dan penyesuaian 4 sudut manual), `run_web.bat`, `requirements.txt` | Pengujian CLI dan aplikasi web pada berbagai kondisi input, pencatatan dan pelaporan *bug* ke anggota terkait, pembuatan video demo (`demo/demo.mp4`), serta penyusunan slide presentasi 10 slide (`presentation/presentasi.pdf`) | Implementasi Aplikasi, Kesimpulan & Saran, Penutup |
 
 ## Struktur Folder
 
 ```text
-FinalProject_Kelompok2/
+UAS-COMVI-2B/
+├── README.md
 ├── requirements.txt          # Dependensi Python
 ├── run_web.bat               # Launcher sekali klik untuk Web App Streamlit (Windows)
 ├── src/
@@ -45,11 +68,18 @@ FinalProject_Kelompok2/
 ├── presentation/
 │   └── presentasi.pdf        # Slide presentasi (10 slide)
 └── demo/
-    ├── demo.mp4              # Video demonstrasi pipeline & aplikasi
-    └── DEMO_SCRIPT.md        # Naskah panduan demo 4 menit
+    └── demo.mp4              # Video demonstrasi pipeline & aplikasi
 ```
 
 ## Cara Menjalankan Program
+
+### 0. Persiapan
+
+```bash
+git clone https://github.com/zulfanurlatifah-design/UAS-COMVI-2B.git
+cd UAS-COMVI-2B
+pip install -r requirements.txt
+```
 
 ### 1. Menjalankan Aplikasi Web (Untuk Demo & Penggunaan Interaktif)
 Cukup klik dua kali file `run_web.bat`, **atau** jalankan melalui terminal di dalam folder proyek:
@@ -79,4 +109,3 @@ Setelah dijalankan, browser akan terbuka otomatis di `http://localhost:8501` den
   ```
 
 > **Catatan Environment Python:** Jika menggunakan Python dengan `matplotlib` terpasang (atau setelah `pip install -r requirements.txt`), mode `experiments` juga menghasilkan seluruh grafik `.png` di `results/images/experiments/`.
-
