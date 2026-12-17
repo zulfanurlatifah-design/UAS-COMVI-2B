@@ -1,4 +1,4 @@
-# Final Project Computer Vision — P01: Automatic Document Scanner
+# Final Project Computer Vision P01: Automatic Document Scanner
 
 Proyek ini mengimplementasikan sistem **Automatic Document Scanner** berbasis *Computer Vision* (Python, OpenCV, NumPy, Matplotlib, Pillow, Streamlit) untuk mendeteksi batas dokumen dari foto berkondisi bervariasi, melakukan koreksi perspektif (*perspective transform*), serta meningkatkan keterbacaan teks melalui normalisasi bayangan dan *adaptive thresholding*.
 
